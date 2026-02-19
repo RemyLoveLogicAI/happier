@@ -35,8 +35,8 @@ async function writeYarnArgDumpStub({ binDir, outputPath }) {
     yarnPath,
     [
       '#!/usr/bin/env sh',
-      'set -euo pipefail',
-      'echo "$*" >> "${OUTPUT_PATH:?}"',
+      'set -eu',
+      'printf "%s\\n" "$*" >> "${OUTPUT_PATH:?}"',
     ].join('\n') + '\n',
     'utf-8'
   );
